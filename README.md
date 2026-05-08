@@ -212,13 +212,56 @@ All contracts live in the `Contracts` project so every service shares the same m
 
 ---
 
-## Building
+## Database Tables
 
-```bash
-dotnet build
+All services share the same SQL Server database (`Orders`). Here's what gets created:
+
+### `Orders`
+The main orders table. Written by `Orders.API` when an order is submitted.
+
+| Column | Description |
+|---|---|
+| `Id` | Auto-increment primary key |
+| `OrderId` | The public-facing GUID for the order (unique) |
+| `TotalAmount` | Order amount |
+| `CreatedAtUtc` | When the order was created |
+| `Status` | Current status (`Submitted`, etc.) |
+
+### `OrderStates`
+This is the saga state table — one row per order, managed entirely by MassTransit. It tracks where the saga is in its workflow.
+
+| Column | Description |
+|---|---|
+| `CorrelationId` | Primary key, used by MassTransit to find the right saga instance |
+| `CurrentState` | The current state name: `Submitted`, `InventoryDone`, `Completed`, or `Canceled` |
+| `OrderId` | Links back to the `Orders` table |
+| `Amount` | Copied from the order when the saga starts |
+| `InventoryReserved` | Whether inventory was successfully reserved |
+| `PaymentCaptured` | Whether payment was successfully captured |
+| `StartedAtUtc` | When the saga started |
+| `CompletedAtUtc` | When the order completed |
+| `CanceledAtUtc` | When the order was canceled (if it was) |
+| `PaymentTimeoutTokenId` | Holds the Quartz job token so the timeout can be canceled if payment arrives in time |
+| `ValidFrom` / `ValidTo` | Temporal columns — managed automatically by SQL Server |
+
+### `OrderStatesHistory` (temporal history table)
+Every time a row in `OrderStates` changes, SQL Server automatically copies the old version here with the time range it was valid (`ValidFrom` → `ValidTo`). This gives you a full audit trail of every state transition an order went through — no extra code needed.
+
+For example, to see all state transitions for a specific order:
+```sql
+SELECT * FROM OrderStatesHistory
+FOR SYSTEM_TIME ALL
+WHERE OrderId = 'your-order-id'
+ORDER BY ValidFrom;
 ```
 
-Or use the individual build tasks in VS Code (`Ctrl+Shift+P` → **Tasks: Run Task**).
-```
+### Outbox & Inbox tables (MassTransit-managed)
+These are created automatically by MassTransit and you generally don't interact with them directly.
 
-Or use the VS Code tasks defined in `.vscode/tasks.json` to build each service individually.
+| Table | Purpose |
+|---|---|
+| `OutboxMessage` | Messages waiting to be published to RabbitMQ |
+| `OutboxState` | Tracks outbox processing per consumer |
+| `InboxState` | Tracks received messages to prevent duplicate processing |
+
+---
