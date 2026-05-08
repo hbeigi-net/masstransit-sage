@@ -175,13 +175,10 @@ dotnet run --project Billing.Worker
 
 Once everything is running, submit an order:
 
-```http
-POST /api/orders
-Content-Type: application/json
-
-{
-  "totalAmount": 149.99
-}
+```bash
+curl -X POST http://localhost:5000/api/orders \
+  -H "Content-Type: application/json" \
+  -d '{"totalAmount": 149.99}'
 ```
 
 You'll get back an `orderId`:
