@@ -1,0 +1,40 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build: Orders.API",
+      "command": "dotnet",
+      "type": "process",
+      "args": [ "build", "${workspaceFolder}/order-service/Orders.API/Orders.API.csproj" ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build: OrderSaga.Worker",
+      "command": "dotnet",
+      "type": "process",
+      "args": [ "build", "${workspaceFolder}/OrderSaga.Worker/OrderSaga.Worker.csproj" ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build: Inventory.Worker",
+      "command": "dotnet",
+      "type": "process",
+      "args": [ "build", "${workspaceFolder}/Inventory.Worker/Inventory.Worker.csproj" ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build: Payment.Worker",
+      "command": "dotnet",
+      "type": "process",
+      "args": [ "build", "${workspaceFolder}/Payment.Worker/Payment.Worker.csproj" ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build: Billing.Worker",
+      "command": "dotnet",
+      "type": "process",
+      "args": [ "build", "${workspaceFolder}/Billing.Worker/Billing.Worker.csproj" ],
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}

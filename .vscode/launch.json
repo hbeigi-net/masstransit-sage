@@ -1,0 +1,83 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Orders.API",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build: Orders.API",
+      "program": "${workspaceFolder}/order-service/Orders.API/bin/Debug/net10.0/Orders.API.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/order-service/Orders.API",
+      "stopAtEntry": false,
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
+    {
+      "name": "OrderSaga.Worker",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build: OrderSaga.Worker",
+      "program": "${workspaceFolder}/OrderSaga.Worker/bin/Debug/net10.0/OrderSaga.Worker.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/OrderSaga.Worker",
+      "stopAtEntry": false,
+      "env": {
+        "DOTNET_ENVIRONMENT": "Development"
+      }
+    },
+    {
+      "name": "Inventory.Worker",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build: Inventory.Worker",
+      "program": "${workspaceFolder}/Inventory.Worker/bin/Debug/net10.0/Inventory.Worker.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/Inventory.Worker",
+      "stopAtEntry": false,
+      "env": {
+        "DOTNET_ENVIRONMENT": "Development"
+      }
+    },
+    {
+      "name": "Payment.Worker",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build: Payment.Worker",
+      "program": "${workspaceFolder}/Payment.Worker/bin/Debug/net10.0/Payment.Worker.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/Payment.Worker",
+      "stopAtEntry": false,
+      "env": {
+        "DOTNET_ENVIRONMENT": "Development"
+      }
+    },
+    {
+      "name": "Billing.Worker",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build: Billing.Worker",
+      "program": "${workspaceFolder}/Billing.Worker/bin/Debug/net10.0/Billing.Worker.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/Billing.Worker",
+      "stopAtEntry": false,
+      "env": {
+        "DOTNET_ENVIRONMENT": "Development"
+      }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "All Services",
+      "configurations": [
+        "Orders.API",
+        "OrderSaga.Worker",
+        "Inventory.Worker",
+        "Payment.Worker",
+        "Billing.Worker"
+      ],
+      "stopAll": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/Orders.API/">
+    <Project Path="Orders.API/Orders.API.csproj" />
+  </Folder>
+  <Folder Name="/Orders.Application/">
+    <Project Path="Orders.Application/Orders.Application.csproj" />
+  </Folder>
+  <Folder Name="/Orders.Domain/">
+    <Project Path="Orders.Domain/Orders.Domain.csproj" />
+  </Folder>
+  <Folder Name="/Orders.Infrastructure/">
+    <Project Path="Orders.Infrastructure/Orders.Infrastructure.csproj" />
+  </Folder>
+  <Project Path="../Contracts/Contracts.csproj" />
+</Solution>
